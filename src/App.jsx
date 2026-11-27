@@ -1,11 +1,23 @@
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from "react-router";
+import HomeIndex from './pages/home/HomeIndex'
+import ShopIndex from './pages/shop/ShopIndex'
+import ContactIndex from './pages/contact/ContactIndex'
+import RootLayout from "./components/layouts/RootLayout";
 
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<RootLayout />}>
+      <Route index element={<HomeIndex />} />
+      <Route path="/shop" element={<ShopIndex />} />
+      <Route path="/contact" element={<ContactIndex />} />
+    </Route>
+)
+);
 
 function App() {
 
   return (
-    <>
-      <h1>Hello</h1>
-    </>
+    <RouterProvider router={router} />
   )
 }
 
