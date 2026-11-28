@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Container from '../common/Container'
 import Image from '../ui/Image'
 import Input from '../ui/Input'
@@ -10,6 +10,8 @@ import Paragraph from '../ui/Paragraph'
 import { FaCaretDown, FaSearch, FaShoppingCart, FaUser } from 'react-icons/fa'
 
 const Navbar = () => {
+
+  const [searchValue, setSearchValue] = useState()
 
   const pathname = useLocation()
 
@@ -50,11 +52,13 @@ const Navbar = () => {
               </button>
             </div>
             <div className="w-full max-w-150">
-              <div className="relative bg-surface h-12.5">
+              <div className="relative bg-surface">
                 <Input
-                  type="text"
+                  type="search"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
                   placeholder="Search Products"
-                  className="w-full h-full py-4 pl-5 pr-12 text-base"
+                  className="w-full h-12.5 py-4 pl-5 pr-12 text-base"
                 />
                 <button type="button" className="absolute right-5 top-1/2 -translate-y-1/2 text-primary cursor-pointer">
                   <FaSearch className="text-base" />
