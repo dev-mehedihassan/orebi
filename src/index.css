@@ -3,6 +3,13 @@
 @theme {
   --font-dm-sans: "DM Sans", sans-serif;
 
+  /* ==== common colors start ==== */
+  --color-primary: #262626;
+  --color-secondary: #767676;
+  --color-surface: #FFFFFF;
+  --color-border: #F0F0F0;
+  /* ==== common colors end ==== */
+
   /* ==== responsive screens breakpoints start ==== */
   --breakpoint-xs: 400px;
   --breakpoint-sm: 576px;
