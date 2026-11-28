@@ -1,8 +1,8 @@
 import React from 'react'
 
-const Line = () => {
+const Line = ({className}) => {
   return (
-    <div className='h-px bg-[#D8D8D8]'></div>
+    <div className={`h-px bg-[#D8D8D8] ${className}`}></div>
   )
 }
 
