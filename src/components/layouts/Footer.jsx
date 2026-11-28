@@ -16,7 +16,7 @@ const socialIcons = {
 
 const Footer = () => {
   return (
-    <footer className="bg-gray py-13">
+    <footer className="bg-gray1 py-13">
       <Container>
         <div className="grid grid-cols-12 items-start gap-10">
           <div className="col-span-9 grid grid-cols-4 items-start gap-12">
@@ -101,7 +101,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-16.25 grid grid-cols-2 items-center">
-          <div className="grid grid-flow-col auto-cols-max items-center gap-6.5">
+          <div className="flex items-center gap-6.5">
             {footerSocials.map((item, index) => (
               <Link
                 key={index}

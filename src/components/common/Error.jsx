@@ -20,7 +20,7 @@ const Error = () => {
   return (
     <section>
       <Container>
-        <div className='min-h-screen flex items-center'>
+        <div className='min-h-[125vh] flex items-center'>
           <div className="max-w-163">
             <Heading
               variant="h1"
