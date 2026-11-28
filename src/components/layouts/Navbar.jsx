@@ -21,7 +21,7 @@ const Navbar = () => {
           <ul className="hidden lg:flex items-center justify-center gap-8 lg:gap-10">
             {menuData.map((item, index) => (
               <li key={index}>
-                <Link to={item.url} className={`text-sm capitalize font-dm-sans transition-all duration-300 hover:text-primary ${item.url === pathname.pathname ? 'text-primary' : 'text-secondary'}`}>
+                <Link to={item.url} className={`text-sm capitalize font-dm-sans font-normal transition-all duration-300 hover:text-primary ${item.url === pathname.pathname ? 'text-primary' : 'text-secondary'}`}>
                   {item.label}
                 </Link>
               </li>
