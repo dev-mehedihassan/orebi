@@ -66,7 +66,7 @@ const Navbar = () => {
               </div>
             </div>
             <div className="flex items-center gap-10.25">
-              <Link to="/account" className="flex items-center gap-2.5 text-primary">
+              <Link to="/my-account" className="flex items-center gap-2.5 text-primary">
                 <FaUser className="text-base" />
                 <FaCaretDown className="text-sm" />
               </Link>
