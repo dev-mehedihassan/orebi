@@ -12,7 +12,7 @@ const router = createBrowserRouter(
     <Route element={<RootLayout />}>
       <Route index element={<HomeIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
-      <Route path="/contact" element={<ContactIndex />} />
+      <Route path="/contacts" element={<ContactIndex />} />
       <Route path="/login" element={<LoginIndex />} />
       <Route path="/sign-up" element={<SignUpIndex />} />
       <Route path="*" element={<Error />} />
