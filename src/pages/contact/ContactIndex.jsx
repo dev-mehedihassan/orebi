@@ -7,6 +7,13 @@ import Heading from '../../components/ui/Heading'
 import Paragraph from '../../components/ui/Paragraph'
 import Input from '../../components/ui/Input'
 import Button from '../../components/ui/Button'
+import {
+    Accordion,
+    AccordionItem,
+    AccordionItemButton,
+    AccordionItemHeading,
+    AccordionItemPanel,
+} from 'react-accessible-accordion';
 
 const offices = [
   {
@@ -103,31 +110,20 @@ const ContactIndex = () => {
             className="w-full h-full border-0"
           />
           <div className="absolute left-20 top-20 w-113 bg-surface px-5 py-7.5">
-            {offices.map((office, index) => {
-              const isOpen = openOffice === office.id
-              return (
-                <div key={office.id}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenOffice(isOpen ? '' : office.id)}
-                    className="w-full flex items-center justify-between text-left cursor-pointer"
-                  >
-                    <span className="text-base font-bold text-primary">
-                      {office.title}
-                    </span>
-                    {!isOpen && <FaPlus className="text-xs text-primary" />}
-                  </button>
-                  {isOpen && (
-                    <div className="mt-5.5 flex flex-col gap-3 text-base text-secondary">
-                      <Paragraph text={office.address} />
-                      <Paragraph text={office.phone} />
-                      <Paragraph text={office.email} />
-                      <Paragraph text={office.hours} />
-                    </div>
-                  )}
-                  {index < offices.length - 1 && <Line className="my-7.5" />}
-                </div>
-              )})}
+            <Accordion>
+              {offices.map((item) => (
+                <AccordionItem key={item.id}>
+                  <AccordionItemHeading>
+                    <AccordionItemButton>
+                      {item.title}
+                    </AccordionItemButton>
+                  </AccordionItemHeading>
+                  <AccordionItemPanel>
+                    {item.content}
+                  </AccordionItemPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </div>
       </Container>
