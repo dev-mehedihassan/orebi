@@ -8,6 +8,7 @@ import LoginIndex from "./pages/login/LoginIndex";
 import SignUpIndex from "./pages/sign-up/SignUpIndex";
 import MyAccountLayout from "./components/layouts/MyAccountLayout";
 import DashboardIndex from "./pages/dashboard/DashboardIndex";
+import CheckoutIndex from "./pages/checkout/CheckoutIndex";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -24,6 +25,7 @@ const router = createBrowserRouter(
         <Route path="/addresses" element={"This is the addresses"} />
         <Route path="/account-details" element={"This is the account details"} />
       </Route>
+      <Route path="/checkout" element={<CheckoutIndex />} />
       <Route path="*" element={<Error />} />
     </Route>
 )
