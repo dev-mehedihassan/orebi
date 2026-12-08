@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FaPlus } from 'react-icons/fa'
+import { FaMinus, FaPlus } from 'react-icons/fa'
 import Container from '../../components/common/Container'
 import BreadCrumb from '../../components/common/BreadCrumb'
 import Line from '../../components/common/Line'
@@ -19,26 +19,32 @@ const offices = [
   {
     id: 'germany',
     title: 'Germany Office',
-    address: '575 Crescent Ave. Quakertown, PA 18951',
-    phone: '+432 533 12 523',
-    email: 'info@domain.com',
-    hours: 'Mon - Fri: 9am - 6pm',
+    details: [
+      '575 Crescent Ave. Quakertown, PA 18951',
+      '+432 533 12 523',
+      'info@domain.com',
+      'Mon - Fri: 9am - 6pm',
+    ],
   },
   {
     id: 'slovakia',
     title: 'Slovakia Office',
-    address: '575 Crescent Ave. Quakertown, PA 18951',
-    phone: '+432 533 12 523',
-    email: 'info@domain.com',
-    hours: 'Mon - Fri: 9am - 6pm',
+    details: [
+      '575 Crescent Ave. Quakertown, PA 18951',
+      '+432 533 12 523',
+      'info@domain.com',
+      'Mon - Fri: 9am - 6pm',
+    ],
   },
   {
     id: 'lithuania',
     title: 'Lithuania Office',
-    address: '575 Crescent Ave. Quakertown, PA 18951',
-    phone: '+432 533 12 523',
-    email: 'info@domain.com',
-    hours: 'Mon - Fri: 9am - 6pm',
+    details: [
+      '575 Crescent Ave. Quakertown, PA 18951',
+      '+432 533 12 523',
+      'info@domain.com',
+      'Mon - Fri: 9am - 6pm',
+    ],
   },
 ]
 
@@ -108,19 +114,29 @@ const ContactIndex = () => {
             title="Office Location Map"
             src="https://www.google.com/maps?q=Dhanmondi,Dhaka&output=embed"
             className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
           />
-          <div className="absolute left-20 top-20 w-113 bg-surface px-5 py-7.5">
+          <div className="absolute left-20 top-1/2 -translate-y-1/2 w-113 bg-surface px-5 py-7.5">
             <Accordion>
-              {offices.map((item) => (
-                <AccordionItem key={item.id}>
-                  <AccordionItemHeading>
-                    <AccordionItemButton>
-                      {item.title}
+              {offices.map((office, index) => (
+                <AccordionItem key={office.id}>
+                  <AccordionItemHeading onClick={() => setOpenOffice(office.id)}>
+                    <AccordionItemButton className="flex items-center justify-between w-full text-left text-base font-bold text-primary cursor-pointer">
+                      <span>{office.title}</span>
+                      {openOffice == office.id ? <FaMinus className="text-xs text-primary" /> :  <FaPlus className="text-xs text-primary" /> }
                     </AccordionItemButton>
                   </AccordionItemHeading>
-                  <AccordionItemPanel>
-                    {item.content}
+                  <AccordionItemPanel className="mt-5">
+                    <ul className="grid grid-cols-1 gap-3">
+                      {office?.details.map((info, detailIndex) => (
+                        <li key={detailIndex}>
+                          <Paragraph text={info} />
+                        </li>
+                      ))}
+                    </ul>
                   </AccordionItemPanel>
+                  {index < offices.length - 1 && <Line className="my-7.5" />}
                 </AccordionItem>
               ))}
             </Accordion>
