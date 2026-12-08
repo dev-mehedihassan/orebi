@@ -1,8 +1,11 @@
-import React from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import React, { useState } from 'react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import Container from '../common/Container'
 import Line from '../common/Line'
 import BreadCrumb from '../common/BreadCrumb'
+import Heading from '../ui/Heading'
+import Paragraph from '../ui/Paragraph'
+import Button from '../ui/Button'
 
 const dashboardItems = [
   {
@@ -36,6 +39,14 @@ const MyAccountLayout = () => {
 
     const pathname = useLocation()
 
+    const navigate = useNavigate()
+    const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
+
+    const handleConfirmLogout = () => {
+        setIsLogoutModalOpen(false)
+        navigate('/login')
+    }
+
   return (
     <section className='bg-surface font-dm-sans pb-35'>
         <BreadCrumb
@@ -59,8 +70,12 @@ const MyAccountLayout = () => {
                                 <Line />
                             </li>
                         ))}
-                        <li className='py-5'>
-                            <button className="font-normal text-base leading-7.5 text-secondary hover:text-primary transition-all duration-300 cursor-pointer">
+                        <li className="py-5">
+                            <button
+                                type="button"
+                                onClick={() => setIsLogoutModalOpen(true)}
+                                className="font-normal text-base leading-7.5 text-secondary hover:text-primary transition-all duration-300 cursor-pointer"
+                            >
                                 Logout
                             </button>
                         </li>
@@ -71,6 +86,46 @@ const MyAccountLayout = () => {
                 </div>
             </div>
         </Container>
+
+        {isLogoutModalOpen && (
+        <div
+          onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setIsLogoutModalOpen(false)
+              }
+            }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
+        >
+          <div className="w-full max-w-110 bg-surface border border-border p-7.5">
+            <Heading
+              variant="h4"
+              text="Confirm Logout"
+              className="text-xl font-bold text-primary"
+            />
+            <Paragraph
+              text="Are you sure you want to log out of your account?"
+              className="mt-3"
+            />
+            <Line className="my-6" />
+            <div className="flex items-center justify-end gap-4">
+              <button
+                type="button"
+                onClick={() => setIsLogoutModalOpen(false)}
+                className="h-12.5 px-6 border border-border text-sm font-bold text-primary hover:bg-black/5 transition-all duration-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <Button
+                type="button"
+                onClick={handleConfirmLogout}
+                className="h-12.5 px-7"
+              >
+                Confirm
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

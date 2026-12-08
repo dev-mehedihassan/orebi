@@ -7,6 +7,7 @@ import Error from "./components/common/Error";
 import LoginIndex from "./pages/login/LoginIndex";
 import SignUpIndex from "./pages/sign-up/SignUpIndex";
 import MyAccountLayout from "./components/layouts/MyAccountLayout";
+import DashboardIndex from "./pages/dashboard/DashboardIndex";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -17,7 +18,7 @@ const router = createBrowserRouter(
       <Route path="/login" element={<LoginIndex />} />
       <Route path="/sign-up" element={<SignUpIndex />} />
       <Route element={<MyAccountLayout />}>
-        <Route path="/dashboard" element={"This is the dashboard"} />
+        <Route path="/dashboard" element={<DashboardIndex />} />
         <Route path="/others" element={"This is the others"} />
         <Route path="/downloads" element={"This is the downloads"} />
         <Route path="/addresses" element={"This is the addresses"} />
