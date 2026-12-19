@@ -11,11 +11,13 @@ import DashboardIndex from "./pages/dashboard/DashboardIndex";
 import CheckoutIndex from "./pages/checkout/CheckoutIndex";
 import CartIndex from "./pages/cart/CartIndex";
 import SingleProductIndex from "./pages/single-product/SingleProductIndex";
+import AboutIndex from "./pages/about/AboutIndex";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<RootLayout />}>
       <Route index element={<HomeIndex />} />
+      <Route path="/about" element={<AboutIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
       <Route path="/shop/:id" element={<SingleProductIndex />} />
       <Route path="/cart" element={<CartIndex />} />
