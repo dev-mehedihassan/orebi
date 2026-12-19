@@ -1,7 +1,6 @@
 import React from "react";
 import Container from "../../components/common/Container";
 import Heading from "../../components/ui/Heading";
-import { productData } from "../../dummyData/productData";
 import ProductCard from "../../components/common/ProductCard";
 
 const SpecialOffer = ({ title, products = [] }) => {
