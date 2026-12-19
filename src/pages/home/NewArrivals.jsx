@@ -9,7 +9,7 @@ import ProductCard from "../../components/common/ProductCard";
 
 const NewArrivals = ({ title, products = [] }) => {
   return (
-    <section className="bg-surface font-dm-sans pt-32 pb-26.5">
+    <section className="bg-surface font-dm-sans pt-32">
       <Container>
         <Heading
           variant="h2"
