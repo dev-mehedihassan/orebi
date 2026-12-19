@@ -1,3 +1,8 @@
+import productImg1 from "../assets/images/product-1.jpg";
+import productImg2 from "../assets/images/product-2.jpg";
+import productImg3 from "../assets/images/product-3.jpg";
+import productImg4 from "../assets/images/product-4.jpg";
+
 export const productData = [
   {
     id: "so-1",
@@ -6,7 +11,7 @@ export const productData = [
     color: "Black",
     isNew: true,
     discount: null,
-    image: "../../assets/images/product-1.jpg",
+    image: productImg1,
   },
   {
     id: "so-2",
@@ -15,7 +20,7 @@ export const productData = [
     color: "Black",
     isNew: true,
     discount: null,
-    image: "../../assets/images/product-2.jpg",
+    image: productImg2,
   },
   {
     id: "so-3",
@@ -24,7 +29,7 @@ export const productData = [
     color: "Black",
     isNew: true,
     discount: null,
-    image: "../../assets/images/product-3.jpg",
+    image: productImg3,
   },
   {
     id: "so-4",
@@ -33,6 +38,6 @@ export const productData = [
     color: "Black",
     isNew: true,
     discount: null,
-    image: "../../assets/images/product-4.jpg",
+    image: productImg4,
   },
 ];

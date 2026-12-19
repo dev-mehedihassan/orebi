@@ -4,7 +4,7 @@ import { FaHeart } from "react-icons/fa";
 import { GoGitCompare } from "react-icons/go";
 import { IoCart } from "react-icons/io5";
 
-const ProductCard = (({ title, price, color, image, isNew, discount }) => {
+const ProductCard = ({ title, price, color, image, isNew, discount }) => {
   return (
     <div className="group font-dm-sans">
       <div className="relative aspect-16/16 w-full overflow-hidden bg-[#F5F5F5]">
@@ -21,7 +21,7 @@ const ProductCard = (({ title, price, color, image, isNew, discount }) => {
         <Image
           src={image}
           alt={title}
-          className="h-full w-full object-contain p-6 transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover p-6"
         />
         <div className="absolute bottom-0 left-0 z-10 grid w-full translate-y-full grid-cols-1 gap-5 bg-surface px-7.5 py-6.25 shadow transition-all duration-300 group-hover:translate-y-0">
           <div className="flex cursor-pointer items-center justify-end gap-4 text-base font-medium text-secondary transition-colors hover:text-primary">
@@ -38,17 +38,13 @@ const ProductCard = (({ title, price, color, image, isNew, discount }) => {
           </div>
         </div>
       </div>
-      <div className="mt-5 flex flex-col gap-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="truncate text-base font-bold text-primary">
-            {title}
-          </h3>
-          <span className="shrink-0 text-base text-secondary">{price}</span>
-        </div>
-        <p className="text-sm text-secondary">{color}</p>
+      <div className="flex items-center justify-between mt-6">
+        <h3 className="text-base font-bold text-primary">{title}</h3>
+        <span className="font-normal text-base text-secondary">{price}</span>
       </div>
+      <p className="mt-3.75 text-sm text-secondary">{color}</p>
     </div>
   );
-});
+};
 
 export default ProductCard;
