@@ -14,7 +14,7 @@ const SpecialOffer = ({ title, products = [] }) => {
           />
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-10">
             {products.map((item, index) => (
-                <ProductCard key={item.id ?? index} title={item.title} price={item.price} color={item.color} image={item.image} isNew={item.isNew} discount={item.discount} />
+                <ProductCard key={item.id ?? index} slug={item.slug} title={item.title} price={item.price} color={item.color} image={item.image} isNew={item.isNew} discount={item.discount} />
             ))}
         </div>
       </Container>

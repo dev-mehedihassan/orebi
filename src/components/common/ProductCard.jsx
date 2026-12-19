@@ -3,10 +3,11 @@ import Image from "../ui/Image";
 import { FaHeart } from "react-icons/fa";
 import { GoGitCompare } from "react-icons/go";
 import { IoCart } from "react-icons/io5";
+import { Link } from "react-router";
 
-const ProductCard = ({ title, price, color, image, isNew, discount }) => {
+const ProductCard = ({ title, price, color, image, isNew, discount, slug = "#" }) => {
   return (
-    <div className="group font-dm-sans">
+    <Link to={`/shop/${slug}`} className="group font-dm-sans inline-block">
       <div className="relative aspect-16/16 w-full overflow-hidden bg-[#F5F5F5]">
         {isNew && (
           <span className="absolute top-5 left-5 z-10 inline-block bg-primary px-7 py-2 text-sm font-bold text-white capitalize">
@@ -21,7 +22,7 @@ const ProductCard = ({ title, price, color, image, isNew, discount }) => {
         <Image
           src={image}
           alt={title}
-          className="h-full w-full object-cover p-6"
+          className="h-full w-full object-cover"
         />
         <div className="absolute bottom-0 left-0 z-10 grid w-full translate-y-full grid-cols-1 gap-5 bg-surface px-7.5 py-6.25 shadow transition-all duration-300 group-hover:translate-y-0">
           <div className="flex cursor-pointer items-center justify-end gap-4 text-base font-medium text-secondary transition-colors hover:text-primary">
@@ -43,7 +44,7 @@ const ProductCard = ({ title, price, color, image, isNew, discount }) => {
         <span className="font-normal text-base text-secondary">{price}</span>
       </div>
       <p className="mt-3.75 text-sm text-secondary">{color}</p>
-    </div>
+    </Link>
   );
 };
 

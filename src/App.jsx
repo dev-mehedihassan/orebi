@@ -10,12 +10,14 @@ import MyAccountLayout from "./components/layouts/MyAccountLayout";
 import DashboardIndex from "./pages/dashboard/DashboardIndex";
 import CheckoutIndex from "./pages/checkout/CheckoutIndex";
 import CartIndex from "./pages/cart/CartIndex";
+import SingleProductIndex from "./pages/single-product/SingleProductIndex";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<RootLayout />}>
       <Route index element={<HomeIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
+      <Route path="/shop/:id" element={<SingleProductIndex />} />
       <Route path="/cart" element={<CartIndex />} />
       <Route path="/contacts" element={<ContactIndex />} />
       <Route path="/login" element={<LoginIndex />} />
