@@ -1,0 +1,38 @@
+export const productData = [
+  {
+    id: "so-1",
+    title: "Basic Crew Neck Tee",
+    price: "$44.00",
+    color: "Black",
+    isNew: true,
+    discount: null,
+    image: "../../assets/images/product-1.jpg",
+  },
+  {
+    id: "so-2",
+    title: "Basic Crew Neck Tee",
+    price: "$44.00",
+    color: "Black",
+    isNew: true,
+    discount: null,
+    image: "../../assets/images/product-2.jpg",
+  },
+  {
+    id: "so-3",
+    title: "Basic Crew Neck Tee",
+    price: "$44.00",
+    color: "Black",
+    isNew: true,
+    discount: null,
+    image: "../../assets/images/product-3.jpg",
+  },
+  {
+    id: "so-4",
+    title: "Basic Crew Neck Tee",
+    price: "$44.00",
+    color: "Black",
+    isNew: true,
+    discount: null,
+    image: "../../assets/images/product-4.jpg",
+  },
+];
