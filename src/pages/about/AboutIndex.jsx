@@ -9,82 +9,84 @@ import Button from "../../components/ui/Button";
 import clockImg from "../../assets/images/new-arrival-1.jpg";
 import basketImg from "../../assets/images/about-basket.jpg";
 
+const aboutBanners = [
+  {
+    id: 1,
+    img: clockImg,
+    alt: "Our Brands Clock",
+    buttonText: "Our Brands",
+    to: "/brands",
+  },
+  {
+    id: 2,
+    img: basketImg,
+    alt: "Our Stores Basket",
+    buttonText: "Our Stores",
+    to: "/stores",
+  },
+];
+
+const aboutSections = [
+  {
+    id: 1,
+    title: "Our Vision",
+    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+  },
+  {
+    id: 2,
+    title: "Our Story",
+    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic.",
+  },
+  {
+    id: 3,
+    title: "Our Brands",
+    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley.",
+  },
+];
+
 const AboutIndex = () => {
   return (
-    <>
+    <section className="bg-surface font-dm-sans pb-35">
       <BreadCrumb title="About" routeName="About" />
-      <section className="bg-surface font-dm-sans pb-24">
-        <Container>
-          <div className="grid grid-cols-2 gap-10 mb-20">
-            <div className="relative flex flex-col items-center justify-center bg-[#F5F5F5] h-[550px] px-8 py-12">
-              <div className="flex-1 flex items-center justify-center w-full">
-                <Image
-                  src={clockImg}
-                  alt="Our Brands Clock"
-                  className="max-h-[300px] object-cover"
-                />
-              </div>
-              <Link to="/brands">
-                <Button>
-                  Our Brands
+      <Container>
+        <div className="grid grid-cols-2 gap-10">
+          {aboutBanners.map((item) => (
+            <div key={item.id} className="relative">
+              <Image
+                src={item.img}
+                alt={item.alt}
+                className="h-full w-full object-cover"
+              />
+              <Link
+                to={item.to}
+                className="absolute bottom-15.5 left-1/2 -translate-x-1/2"
+              >
+                <Button className="w-70">
+                  {item.buttonText}
                 </Button>
               </Link>
             </div>
-            <div className="relative flex flex-col items-center justify-center bg-[#F5F5F5] h-[550px] px-8 py-12">
-              <div className="flex-1 flex items-center justify-center w-full">
-                <Image
-                  src={basketImg}
-                  alt="Our Stores Basket"
-                  className="max-h-[300px] object-cover"
-                />
-              </div>
-              <Link to="/stores">
-                <Button>
-                  Our Stores
-                </Button>
-              </Link>
-            </div>
-          </div>
-          <div className="mb-20">
-            <p className="text-[34px] font-normal text-primary leading-[50px] max-w-[1300px]">
-              Orebi is one of the world’s leading ecommerce brands and is internationally recognized for celebrating the essence of classic Worldwide cool looking style.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-10">
-            <div>
+          ))}
+        </div>
+        <p className="mt-34 max-w-325 text-[39px] font-normal leading-12.5 text-primary">
+          Orebi is one of the world’s leading ecommerce brands and is
+          internationally recognized for celebrating the essence of classic
+          Worldwide cool looking style.
+        </p>
+        <div className="mt-29.5 grid grid-cols-3 gap-10">
+          {aboutSections.map((item) => (
+            <div key={item.id}>
               <Heading
                 variant="h3"
-                text="Our Vision"
-                className="text-xl mb-3"
+                text={item.title}
+                className="text-[25px] font-bold text-primary"
               />
-              <Paragraph
-                text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
-              />
+              <Paragraph text={item.text} className="mt-2.75" />
             </div>
-            <div>
-              <Heading
-                variant="h3"
-                text="Our Story"
-                className="text-xl mb-3"
-              />
-              <Paragraph
-                text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic."
-              />
-            </div>
-            <div>
-              <Heading
-                variant="h3"
-                text="Our Brands"
-                className="text-xl mb-3"
-              />
-              <Paragraph
-                text="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type."
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
+          ))}
+        </div>
+      </Container>
+    </section>
   );
 };
 
