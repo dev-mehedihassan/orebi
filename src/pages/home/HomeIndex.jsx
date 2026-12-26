@@ -4,10 +4,12 @@ import PromoBanner from './PromoBanner'
 import { bestsellersData, newArrivalsData, productData } from "../../dummyData/productData";
 import NewArrivals from './NewArrivals';
 import CategoryBanner from './CategoryBanner';
+import HeroBanner from './HeroBanner';
 
 const HomeIndex = () => {
   return (
     <>
+      <HeroBanner />
       <CategoryBanner />
       <NewArrivals title="New Arrivals" products={newArrivalsData} />
       <SpecialOffer title="Our Bestsellers" products={bestsellersData} />
